@@ -1,0 +1,22 @@
+$kind: http-request
+url: "{{baseUrl}}/api/solicitudes/{{solicitudId}}"
+method: DELETE
+headers:
+  Authorization: Bearer {{token}}
+  
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Estado HTTP 204 o 200 al eliminar', () => {
+        pm.expect(pm.response.code).to.be.oneOf([200, 204]);
+      });
+      pm.test('Si hay cuerpo JSON, cumple estructura esperada', () => {
+        const raw = pm.response.text();
+        if (raw && raw.trim().length > 0) {
+          const json = JSON.parse(raw);
+          pm.expect(json).to.be.an('object');
+          pm.expect(json).to.have.property('success');
+        }
+      });
+    language: text/javascript
+order: 9000

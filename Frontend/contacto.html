@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto - SHG</title>
+<style>
+        /* Variables y Estilos Base de la Marca SHG */
+        :root { 
+            --primary-dark: #0f2c59; 
+            --primary-blue: #116b9b; 
+            --accent-cyan: #00b4d8; 
+            --text-dark: #1d2d44; 
+            --text-light: #f8f9fa; 
+            --bg-light: #f1f5f9; 
+            --bg-card: #ffffff; 
+            --transition: all 0.3s ease; 
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: var(--bg-light); color: var(--text-dark); line-height: 1.6; }
+        header { background-color: #ffffff; box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: fixed; width: 100%; top: 0; left: 0; z-index: 1000; }
+        .nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 25px 40px; }
+        .logo-area { display: flex; align-items: center; gap: 12px; line-height: 1; }
+        .logo-img { height: 95px; width: auto; object-fit: contain; }
+        .slogan-text { font-size: 22px; font-weight: 700; color: #0f2c59; border-left: 3px solid #e2e8f0; padding-left: 14px; text-transform: uppercase; letter-spacing: 1px; }
+        nav ul { display: flex; list-style: none; gap: 25px; }
+        nav a { text-decoration: none; color: var(--text-dark); font-weight: 600; font-size: 18px; transition: var(--transition); }
+        nav a:hover, nav a.active { color: var(--primary-blue); }
+        
+        .hero-interno {
+            margin-top: 130px;
+            background-image: linear-gradient(135deg, rgba(15, 44, 89, 0.95), rgba(0, 119, 182, 0.9)), url('imagenes/hero_fibra.png');
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 60px 20px; }
+
+        .layout-contacto {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 40px;
+            margin-top: 20px;
+        }
+
+        .info-contacto {
+            background-color: var(--primary-dark);
+            color: white;
+            padding: 40px;
+            border-radius: 8px;
+        }
+
+        .info-contacto h3 { margin-bottom: 20px; font-size: 24px; color: var(--accent-cyan); }
+        .info-contacto .info-item { margin-bottom: 25px; }
+        .info-item h4 { font-size: 16px; color: var(--text-light); opacity: 0.8; }
+        .info-item p { font-size: 18px; font-weight: 600; }
+
+        .formulario-box {
+            background-color: var(--bg-card);
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: 600; }
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+            font-size: 16px;
+            outline: none;
+            transition: var(--transition);
+        }
+        .form-control:focus { border-color: var(--primary-blue); box-shadow: 0 0 0 3px rgba(17, 107, 155, 0.2); }
+        
+        .btn-submit {
+            background-color: var(--primary-blue);
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: var(--transition);
+            width: 100%;
+        }
+        .btn-submit:hover { background-color: var(--primary-dark); }
+
+        /* Estilos Interactivos para Alertas de Éxito / Error */
+        .alerta {
+            padding: 12px;
+            margin-top: 15px;
+            border-radius: 5px;
+            font-weight: 600;
+            text-align: center;
+            display: none;
+        }
+        .alerta-exito { background-color: #d1e7dd; color: #0f5132; border: 1px solid #badbcc; }
+        .alerta-error { background-color: #f8d7da; color: #842029; border: 1px solid #f5c2c7; }
+
+        footer { background-color: #0b1a30; color: white; padding: 40px 20px 20px; margin-top: 60px; }
+        .footer-content { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 20px; margin-bottom: 20px; }
+        .social-links { display: flex; gap: 15px; }
+        .social-icon { width: 40px; height: 40px; background-color: rgba(255,255,255,0.05); border-radius: 5px; display: flex; align-items: center; justify-content: center; color: white; text-decoration: none; font-weight: bold; transition: var(--transition); overflow: hidden; }
+        .social-icon:hover { background-color: var(--accent-cyan); transform: scale(1.1); }
+        .social-link-img { width: 100%; height: 100%; object-fit: cover; }
+        .whatsapp-float { position: fixed; bottom: 30px; right: 30px; background-color: #25d366; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(0,0,0,0.3); text-decoration: none; z-index: 999; transition: var(--transition); }
+        .whatsapp-float:hover { transform: scale(1.1); }
+
+        @media (max-width: 768px) { .layout-contacto { grid-template-columns: 1fr; } .footer-content { flex-direction: column; gap: 20px; text-align: center; } nav ul { display: none; } }
+    </style>
+</head>
+<body>
+
+    <a href="https://wa.me/573206059879" class="whatsapp-float" target="_blank" title="Chatea con nosotros">
+        <img src="imagenes/logo-wa.png" alt="WhatsApp" style="width: 35px; height: 35px; vertical-align: middle;">
+    </a>
+
+    <header>
+        <div class="nav-container">
+            <div class="logo-area">
+                <img src="imagenes/LOGOTIPO.png" alt="Logo SHG" class="logo-img">
+                <span class="slogan-text"> INFRAESTRUCTURA Y REDES </span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="nosotros.html">Quiénes Somos</a></li>
+                    <li><a href="servicios.html">Servicios</a></li>
+                    <li><a href="contacto.html" class="active">Contacto</a></li>
+                    <li><a href="proyectos.html">Proyectos</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero-interno">
+        <h1>Centro de Contacto Técnico</h1>
+        <p>¿Tienes un requerimiento de infraestructura y Redes? Escríbenos.</p>
+    </section>
+     
+    <div class="container">
+        <div class="layout-contacto">
+            <div class="info-contacto">
+                <h3>Canales Directos</h3>
+                <div class="info-item">
+                    <h4>WhatsApp Corporativo</h4>
+                    <p>+57 3206059879</p>
+                    <h5>WhatsApp Corporativo</h5>
+                    <p>+57 3137159258</p>
+                </div>
+
+                <div class="info-item">
+                    <h4>Correo Electrónico</h4>
+                    <p>soporte@shgredes.com</p>
+                    <h5>Correo Electrónico</h5>
+                    <p>shgredes02@gmail.com</p>
+                    
+                </div>
+                <div class="info-item"> 
+                    <h4>Horario de Atención</h4>
+                    <p>Lunes a Viernes: 8:00 AM - 6:00 PM</p>
+                    <h4>Dirección</h4>
+                    <p>Centro Empresarial Bogotá, D.C.</p>
+                </div>
+
+                
+               <div class="info-item" style="margin-top: 30px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px;">
+                    <p style="font-size: 15px; opacity: 0.85; font-weight: normal; margin-bottom: 15px;">
+                        Para más información contáctanos en nuestros números corporativos.
+                    </p>
+                    <h6 style="font-size: 14px; color: var(--accent-cyan); letter-spacing: 1px; text-transform: uppercase;">
+                        SHG Conecta Tu Futuro e Impulsa tu Red
+                    </h6>
+                </div>
+
+            </div>
+
+            <div class="formulario-box">
+                <form id="form-contacto">
+                    <div class="form-group">
+                        <label for="nombre">Nombre Completo / Empresa</label>
+                        <input type="text" id="nombre" name="nombre" class="form-control" placeholder="Ej. Shirley Shouster / Empresa S.A.S" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="correo">Correo de Contacto</label>
+                        <input type="email" id="correo" name="correo" class="form-control" placeholder="ejemplo@correo.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="telefono">Teléfono (opcional)</label>
+                        <input type="tel" id="telefono" name="telefono" class="form-control" maxlength="30" placeholder="+57 300 000 0000">
+                    </div>
+                    <div class="form-group">
+                        <label for="servicio">Servicio Solicitado</label>
+                        <select id="servicio" name="servicio_id" class="form-control" required><option value="">Cargando servicios...</option></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="mensaje">Detalles de su Requerimiento</label>
+                        <textarea id="mensaje" name="mensaje" class="form-control" rows="5" placeholder="Describa brevemente la cantidad de puntos de red o el proyecto TI..." required></textarea>
+                    </div>
+                    
+                    <button type="submit" id="btn-texto" class="btn-submit">Enviar Solicitud de Cotización</button>
+                    
+                    <div id="msj-exito" class="alerta alerta-exito">¡Solicitud enviada con éxito! Nos contactaremos pronto.</div>
+                    <div id="msj-error" class="alerta alerta-error">Hubo un error al enviar. Por favor, intenta de nuevo.</div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div>
+                <h3>SHG Infraestructura, Redes y Ciberseguridad</h3>
+                <p>© 2026 Todos los derechos reservados.</p>
+            </div>                     
+
+
+            <div class="social-links">                   
+                <a href="#" class="social-icon" target="_blank">
+                    <img src="imagenes/LinkedIn.png" alt="LinkedIn" class="social-link-img">    
+                <a href="#" class="social-icon" target="_blank">
+                    <img src="imagenes/Facebbook.png" alt="Facebook" class="social-link-img">
+                </a>
+                <a href="#" class="social-icon" target="_blank">
+                    <img src="imagenes/Instagram.png" alt="Instagram" class="social-link-img">
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script src="js/contacto.js"></script>
+
+</body>
+</html>

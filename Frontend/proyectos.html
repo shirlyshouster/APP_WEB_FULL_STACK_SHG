@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyectos - SHG</title>
+    <style>
+        :root { --primary-dark: #0f2c59; --primary-blue: #116b9b; --accent-cyan: #00b4d8; --text-dark: #1d2d44; --text-light: #f8f9fa; --bg-light: #f1f5f9; --bg-card: #ffffff; --transition: all 0.3s ease; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: var(--bg-light); color: var(--text-dark); line-height: 1.6; }
+        header { background-color: #ffffff; box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: fixed; width: 100%; top: 0; left: 0; z-index: 1000; }
+        .nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 25px 40px; }
+        .logo-area { display: flex; align-items: center; gap: 12px; line-height: 1; }
+        .logo-img { height: 95px; width: auto; object-fit: contain; }
+        .slogan-text { font-size: 22px; font-weight: 700; color: #0f2c59; border-left: 3px solid #e2e8f0; padding-left: 14px; text-transform: uppercase; letter-spacing: 1px; }
+        nav ul { display: flex; list-style: none; gap: 25px; }
+        nav a { text-decoration: none; color: var(--text-dark); font-weight: 600; font-size: 18px; transition: var(--transition); }
+        nav a:hover, nav a.active { color: var(--primary-blue); }
+        
+        .hero-interno {
+            margin-top: 145px;
+            background-image: linear-gradient(135deg, rgba(15, 44, 89, 0.95), rgba(0, 119, 182, 0.9)), url('imagenes/hero_fibra.png');
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center;
+        }
+        .hero-interno h1 { font-size: 38px; margin-bottom: 10px; }
+        
+        .container { max-width: 1200px; margin: 0 auto; padding: 60px 20px; }
+        .grid-proyectos { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+        .card-proyecto { background-color: var(--bg-card); border-radius: 8px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.05); border-left: 5px solid var(--primary-blue); transition: var(--transition); }
+        .card-proyecto:hover { transform: translateY(-3px); box-shadow: 0 6px 15px rgba(0,0,0,0.1); }
+        .proyecto-info { padding: 35px; }
+        .proyecto-info h3 { color: var(--primary-dark); font-size: 22px; margin-bottom: 10px; }
+        .tag-proyecto { display: inline-block; background-color: #f1f5f9; color: var(--primary-blue); padding: 4px 12px; border-radius: 15px; font-size: 12px; font-weight: bold; margin-bottom: 15px; text-transform: uppercase; border: 1px solid #cbd5e1; }
+        
+        footer { background-color: #0b1a30; color: white; padding: 40px 20px 20px; margin-top: 60px; }
+        .footer-content { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 20px; margin-bottom: 20px; }
+        .footer-text h3 { font-size: 20px; margin-bottom: 5px; }
+        .footer-text p { font-size: 14px; color: #94a3b8; }
+        .footer-text a { color: var(--accent-cyan); text-decoration: none; margin-left: 10px; }
+        .social-links { display: flex; gap: 15px; }
+        .social-icon { width: 40px; height: 40px; background-color: rgba(255,255,255,0.05); border-radius: 5px; display: flex; align-items: center; justify-content: center; overflow: hidden; transition: var(--transition); }
+        .social-icon:hover { background-color: var(--accent-cyan); transform: scale(1.1); }
+        .social-link-img { width: 100%; height: 100%; object-fit: cover; border-radius: 5px; }
+        .whatsapp-float { position: fixed; bottom: 30px; right: 30px; background-color: #25d366; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(0,0,0,0.3); text-decoration: none; z-index: 999; transition: var(--transition); }
+        .whatsapp-float:hover { transform: scale(1.1); }
+
+        @media (max-width: 768px) { .grid-proyectos { grid-template-columns: 1fr; } .footer-content { flex-direction: column; gap: 20px; text-align: center; } nav ul { display: none; } }
+    </style>
+</head>
+<body>
+
+    <a href="https://wa.me/573206059879" class="whatsapp-float" target="_blank"><img src="imagenes/logo-wa.png" alt="WhatsApp" style="width: 35px; height: 35px; vertical-align: middle;"></a>
+
+    <header>
+        <div class="nav-container">
+            <div class="logo-area">
+                <img src="imagenes/LOGOTIPO.png" alt="Logo SHG" class="logo-img">
+                <span class="slogan-text"> INFRAESTRUCTURA Y REDES </span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="nosotros.html">Quiénes Somos</a></li>
+                    <li><a href="servicios.html">Servicios</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                    <li><a href="proyectos.html" class="active">Proyectos</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero-interno">
+        <h1>Proyectos de Infraestructura - Redes y Ciberseguridad</h1>
+        <p>Proyectos Estructurales y Lógicos.</p>
+    </section>
+
+    <div class="container">
+        <div class="grid-proyectos">
+            <div class="card-proyecto">
+                <div class="proyecto-info">
+                    <span class="tag-proyecto">***REDES - VOZ Y DATOS***</span>
+                    <h3>Conectividad total y telefonía inteligente en tiempo real - CUBO X.</h3>
+                    <p>Implementación de una infraestructura de red robusta para un centro de distribución de 5,000 m², donde se desplegó una red Wi-Fi de alta densidad con tecnología Fast Roaming para optimizar el uso de lectores de códigos de barras en movimiento, junto con una migración a telefonía IP mediante una centralita virtual de 25 extensiones. Para garantizar la seguridad y el rendimiento, el tráfico se segmentó en VLANs independientes para datos, voz y visitas, logrando como resultado una cobertura inalámbrica del 100%, una comunicación interna automatizada y la eliminación total de la pérdida de paquetes de datos en los inventarios.</p>
+                </div>
+            </div>
+            <div class="card-proyecto">
+                <div class="proyecto-info">
+                    <span class="tag-proyecto">***CABLEADO ESTRUCTURADO***</span>
+                    <h3>Modernización de Infraestructura - SISTEGRAF</h3>
+                    <p> Rediseño e instalación integral del sistema de cableado estructurado para una empresa de publicidad con más de 120 estaciones de trabajo en tres pisos, solucionando problemas previos de saturación y falta de identificación. Se implementó cableado horizontal Categoría 6A UTP para soportar velocidades de hasta 10 Gbps, se organizaron racks de telecomunicaciones principales y secundarios, y se realizó el peinado, etiquetado normado y certificación Fluke de 150 nodos de red; como resultado, se logró una estética impecable en el cuarto de sistemas y una reducción del 95% en los tiempos de diagnóstico de fallas.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-text">
+                <h3>SHG Infraestructura, Redes y Ciberseguridad</h3>
+                <p>© 2026 Todos los derechos reservados. | <a href="terminos.html">Términos y Condiciones</a></p>
+            </div>
+            <div class="social-links">
+                <a href="https://linkedin.com" class="social-icon" target="_blank"><img src="imagenes/LinkedIn.png" alt="LinkedIn" class="social-link-img"></a>
+                <a href="https://facebook.com" class="social-icon" target="_blank"><img src="imagenes/Facebbook.png" alt="Facebook" class="social-link-img"></a>
+                <a href="https://instagram.com" class="social-icon" target="_blank"><img src="imagenes/Instagram.png" alt="Instagram" class="social-link-img"></a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

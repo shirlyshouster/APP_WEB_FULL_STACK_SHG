@@ -1,0 +1,9 @@
+$kind: collection
+description: Pruebas de endpoints SHG (GET, POST, PUT, DELETE y validaciones de seguridad/estructura JSON). Configure baseUrl, adminEmail y adminPassword en variables de colección.
+variables:
+  baseUrl: http://localhost:3000
+  token: ""
+  servicioId: "1"
+  solicitudId: "1"
+  adminEmail: admin@shg.local
+  adminPassword: CAMBIAR_POR_LA_CLAVE_REAL

@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{baseUrl}}/api/health"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Estado HTTP 200', () => pm.response.to.have.status(200));
+      pm.test('Estructura JSON válida en /api/health', () => {
+        const json = pm.response.json();
+        pm.expect(json).to.be.an('object');
+        pm.expect(json).to.have.property('success', true);
+        pm.expect(json).to.have.property('message').that.is.a('string').and.not.empty;
+      });
+    language: text/javascript
+order: 1000

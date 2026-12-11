@@ -1,0 +1,22 @@
+$kind: http-request
+url: "{{baseUrl}}/api/solicitudes"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: '{"servicio_id":{{servicioId}},"nombre_empresa":"Empresa de prueba QA","correo":"qa@example.com","telefono":"3001234567","detalle":"Requerimos cotización para instalación de 20 puntos de red."}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Estado HTTP 201 Creado', () => pm.response.to.have.status(201));
+      pm.test('Estructura JSON de solicitud creada', () => {
+        const json = pm.response.json();
+        pm.expect(json).to.be.an('object');
+        pm.expect(json.success).to.eql(true);
+        pm.expect(json.data).to.be.an('object');
+        pm.expect(json.data.id).to.be.a('number');
+        pm.collectionVariables.set('solicitudId', String(json.data.id));
+      });
+    language: text/javascript
+order: 3000

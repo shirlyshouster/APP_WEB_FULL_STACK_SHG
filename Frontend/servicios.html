@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servicios - SHG</title>
+
+    <style>
+        /* [Estilos idénticos base para consistencia] */
+        :root { --primary-dark: #0f2c59; --primary-blue: #116b9b; --accent-cyan: #00b4d8; --text-dark: #1d2d44; --text-light: #f8f9fa; --bg-light: #f1f5f9; --bg-card: #ffffff; --transition: all 0.3s ease; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: var(--bg-light); color: var(--text-dark); line-height: 1.6; }
+        header { background-color: #ffffff; box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: fixed; width: 100%; top: 0; left: 0; z-index: 1000; }
+        .nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 25px 40px; }
+        .logo-area { display: flex; align-items: center; gap: 12px; line-height: 1; }
+        .logo-img { height: 95px; width: auto; object-fit: contain; }
+        .slogan-text { font-size: 22px; font-weight: 700; color: #0f2c59; border-left: 3px solid #e2e8f0; padding-left: 14px; text-transform: uppercase; letter-spacing: 1px; }
+        nav ul { display: flex; list-style: none; gap: 25px; }
+        nav a { text-decoration: none; color: var(--text-dark); font-weight: 600; font-size: 18px; transition: var(--transition); }
+        nav a:hover, nav a.active { color: var(--primary-blue); }
+        
+        .hero-interno {
+            margin-top: 130px;
+            background-image: linear-gradient(135deg, rgba(15, 44, 89, 0.95), rgba(0, 119, 182, 0.9)), url('imagenes/hero_fibra.png');
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 60px 20px; }
+        
+        /* Se modifica a una columna con un epsacio 1fr y también como otra opción de 3 columnas con 1.5fr de espacio para obtener una vista más dettallada para que las tarjetas se muestren horizontalmente a lo ancho */
+        .grid-servicios {
+            display: grid;
+            grid-template-columns: repeat(3,1.5fr);
+            gap: 25px;  /* separa las tarjetas para que no queden pegadas en 25px */
+            margin-top: 20px;  /* envía las tarjetas hacia abajo */
+        }
+
+          /* Se ajusta con flex para colocar la imagen al lado izquierdo del texto -se aloja en una posición que sea visiblemente adecuada tanto para el texto como para la imagen misma */
+        .card-servicio {
+            background-color: var(--bg-card);
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border-left: 4px solid var(--primary-blue);
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .card-servicio:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+        }
+
+        /* CONTROL TOTAL DE TAMAÑO: Esto evita que las imágenes salgan inmensas */
+        .servicio-img {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 6px;
+            flex-shrink: 0;
+        }
+
+        /* Contenedor del contenido textual */
+        .servicio-info {
+            flex: 1;
+        }
+
+        .card-servicio h3 {
+            color: var(--primary-dark);
+            margin-bottom: 12px;
+            font-size: 20px;
+        }
+
+        footer { background-color: #0b1a30; color: white; padding: 40px 20px 20px; margin-top: 60px; }
+        .footer-content { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 20px; margin-bottom: 20px; }
+        .social-links { display: flex; gap: 15px; }
+        .social-icon { width: 40px; height: 40px; background-color: rgba(255,255,255,0.05); border-radius: 5px; display: flex; align-items: center; justify-content: center; color: white; text-decoration: none; font-weight: bold; transition: var(--transition); overflow: hidden; }
+        .social-icon:hover { background-color: var(--accent-cyan); transform: scale(1.1); }
+        .social-link-img { width: 100%; height: 100%; object-fit: cover; }
+        .whatsapp-float { position: fixed; bottom: 30px; right: 30px; background-color: #25d366; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(0,0,0,0.3); text-decoration: none; z-index: 999; transition: var(--transition); }
+        .whatsapp-float:hover { transform: scale(1.1); }
+
+        /* Ajuste responsivo: la imagen se posiciona arriba en pantallas de celulares */
+        @media (max-width: 768px) {
+            .card-servicio { flex-direction: column; text-align: center; gap: 15px; }
+            .servicio-img { width: 100%; height: 180px; }
+            .footer-content { flex-direction: column; gap: 20px; text-align: center; }
+            nav ul { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <a href="https://wa.me/573206059879" class="whatsapp-float" target="_blank" title="Chatea con nosotros">
+        <img src="imagenes/logo-wa.png" alt="WhatsApp" style="width: 35px; height: 35px; vertical-align: middle;">
+    </a>
+
+    <header>
+        <div class="nav-container">
+            <div class="logo-area">
+                <img src="imagenes/LOGOTIPO.png" alt="Logo SHG" class="logo-img">
+                <span class="slogan-text"> INFRAESTRUCTURA Y REDES </span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="nosotros.html">Quiénes Somos</a></li>
+                    <li><a href="servicios.html" class="active">Servicios</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                    <li><a href="proyectos.html">Proyectos</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero-interno">
+        <h1>Nuestro Portafolio de Servicios</h1>
+        <p>Soluciones de Ingeniería Especializadas y Certificadas en Conectividad.</p>
+    </section>
+
+    <div class="container">
+        <div class="grid-servicios" id="catalogo-servicios"><p>Cargando catálogo de servicios...</p></div>
+    
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div>
+                <h3>SHG Infraestructura, Redes y Ciberseguridad</h3>
+                <p>© 2026 Todos los derechos reservados.</p>
+            </div>
+            <div class="social-links">
+                <a href="#" class="social-icon" target="_blank">
+                    <img src="imagenes/LinkedIn.png" alt="LinkedIn" class="social-link-img">
+                </a>
+                <a href="#" class="social-icon" target="_blank">
+                    <img src="imagenes/Facebbook.png" alt="Facebook" class="social-link-img">
+                </a>
+                <a href="#" class="social-icon" target="_blank">
+                    <img src="imagenes/Instagram.png" alt="Instagram" class="social-link-img">
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script src="js/servicios.js"></script>
+</body>
+</html>

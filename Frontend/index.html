@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">    
+    <title>SHG - Infraestructura, Redes y Ciberseguridad</title>
+    <style>
+         
+         /* paleta de colores y herramientas -  colores corporativos de la página*/
+        :root {   
+            --primary-dark: #0f2c59;
+            --primary-blue: #116b9b;
+            --accent-cyan: #00b4d8;
+            --text-dark: #1d2d44;
+            --text-light: #f8f9fa;
+            --bg-light: #f1f5f9;
+            --bg-card: #ffffff;
+            --transition: all 0.3s ease;
+        }
+
+        * {       /* El * significa hcer un reseteo a todas las etiquetas,  */ 
+                  /*   eliminando cualquier margen y rellenos extraños que vienen por default y así conseguir nuestro propio diseño*/
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        /* En el cuerpo de la pág. se definen todas las propiedads generales, ej: colores, espacios tipografias etc */
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+/* Encabezado fijo - Navegación superior se le aplica colores, sombras y ubicado en position  fixed-estático*/
+        header {
+            background-color: #ffffff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;    /* Garantiza que el menú quede arriba en el encabezado y no se desorganice al hacer scroll */
+            left: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;   /* Justifica los elementos con sus respectivos espacios  y proporcional */
+            align-items: center; /* Esta línea centra verticalmente el logo-area y el nav */
+            padding: 20px 24px;    /* Ensanchar el rectángulo blanco del header */
+            gap: 20px;
+        }
+
+        .logo-area {
+            display: flex;     /*  alinear y organizar elementos  horizontal%*/
+            align-items: center; /* Centra verticalmente el logo y el eslogan entre ellos */
+            gap: 12px;  /* coloca los elementos a 12 pixeles de distancia para que no estén pegados  */
+            line-height: 1.1;      /*  Quita los espacios invisibles arriba y abajo del texto */
+        }
+ 
+        /* LOGO DE LA EMPRESA */
+        .logo-img {       
+            height: 85px;    
+            width: auto;
+            object-fit: contain;
+        }
+
+        .slogan-text {
+    font-size: 21px;
+    font-weight: 700;
+    color: #0f2c59;
+    border-left: 3px solid #e2e8f0;
+    padding-left: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+        nav ul {
+            display: flex;    /*  Coloca los  elementos en forma organizada sean listas de gráficos o text al lado del otro, en este caso los alinea horizontal% ej,  imágenes y text en vista servicios */
+            list-style: none;  /* Elimina todo lo que es por defecto como puntos y viñetas etc */
+            gap: 20px;   /*  separa de forma exacta c/enlace en mi caso los separa por 25 px c/u  */
+            align-items: center;
+        
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-dark);      /* Color azul oscuro guardado en las variables */
+            font-weight: 600;     /* Letra negrita, en mi caso es seminegrita  */
+            font-size: 16px;      /* Define el tamaño de la tipografía para su legibilidad */
+            white-space: nowrap; /* Evita que QUIÉNES SOMOS se parta en dos líneas */
+            transition: var(--transition);   /*  son las transiciones o de fotogramas para objetos, ej, pasar el mouse por encima de un objeto y este cambia de forma suave su aspecto tono  */
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--primary-blue);
+        }
+
+        .hero-principal {                     /*  rectángulo azul - img fibra    */
+            margin-top: 125px;   
+
+            /* Capa 1: Degradado | Capa 2: Imagen de encima | Capa 3: Imagen de fondo */
+
+            background-image: linear-gradient(135deg, rgba(15, 44, 89, 0.95), rgba(0, 119, 182, 0.9)), 
+                              url('imagenes/hero_fibra.png');
+                             
+            color: white;
+            padding: 100px 20px;
+            text-align: center;
+
+            /* Aplicamos los ajustes a ambas imágenes separando con una coma */
+           background-repeat: no-repeat;
+           background-size: cover;
+           background-position: center;
+
+           }
+        .hero-principal h1 { font-size: 46px; margin-bottom: 20px; font-weight: 800; }
+        .hero-principal p { font-size: 22px; max-width: 800px; margin: 0 auto 30px; }
+
+
+        /* DETALLE extra*/
+        .cta-container { display: flex; justify-content: center; gap: 20px; }
+        .btn-primary { background-color: var(--accent-cyan); color: white; padding: 14px 30px; border-radius: 6px; font-weight: bold; text-decoration: none; transition: var(--transition); box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .btn-primary:hover { background-color: #0096b4; transform: translateY(-2px); }
+        .btn-secondary { background-color: transparent; color: white; padding: 14px 30px; border-radius: 6px; font-weight: bold; text-decoration: none; border: 2px solid white; transition: var(--transition); }
+        .btn-secondary:hover { background-color: white; color: var(--primary-dark); transform: translateY(-2px); }
+        
+        .container { max-width: 1200px; margin: 0 auto; padding: 80px 20px; }
+        .section-title { text-align: center; font-size: 32px; color: var(--primary-dark); margin-bottom: 50px; position: relative; }
+        .section-title::after { content: ''; width: 60px; height: 4px; background-color: var(--accent-cyan); display: block; margin: 15px auto 0; border-radius: 2px; }
+       
+        .grid-features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        .card-feature { background-color: var(--bg-card); padding: 40px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); text-align: center; transition: var(--transition); border-top: 4px solid var(--primary-blue); }
+        .card-feature:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(0,0,0,0.1); }
+        .card-feature h3 { color: var(--primary-dark); margin-bottom: 15px; font-size: 22px; }
+
+        /* FOOTER UNIFICADO */
+        footer { background-color: #0b1a30; color: white; padding: 40px 20px 20px; margin-top: 60px; }
+        .footer-content { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 20px; margin-bottom: 20px; }
+        .footer-text h3 { font-size: 20px; margin-bottom: 5px; color: white; }
+        .footer-text p { font-size: 14px; color: #94a3b8; }
+        .footer-text a { color: var(--accent-cyan); text-decoration: none; margin-left: 10px; transition: var(--transition); }
+        .footer-text a:hover { text-decoration: underline; }
+        .social-links { display: flex; gap: 15px; }
+        .social-icon { width: 40px; height: 40px; background-color: rgba(255,255,255,0.05); border-radius: 5px; display: flex; align-items: center; justify-content: center; overflow: hidden; transition: var(--transition); }
+        .social-icon:hover { background-color: var(--accent-cyan); transform: scale(1.1); }
+        .social-link-img { width: 100%; height: 100%; object-fit: cover; border-radius: 5px; }
+        
+        /* whspp Flotante para cada pág */ 
+        .whatsapp-float { position: fixed; bottom: 30px; right: 30px; background-color: #25d366; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 15px rgba(0,0,0,0.3); text-decoration: none; z-index: 999; transition: var(--transition); }
+        .whatsapp-float:hover { transform: scale(1.1); }
+
+        @media (max-width: 768px) { 
+            .grid-features { grid-template-columns: 1fr; } 
+            .footer-content { flex-direction: column; gap: 20px; text-align: center; } nav ul { display: none; } 
+            .hero-principal h1 { font-size: 32px; } 
+            .cta-container { flex-direction: column; gap: 10px; } }
+    </style>
+</head>
+<body>
+      
+    <a href="https://wa.me/573206059879" class="whatsapp-float" target="_blank" title="Chatea con nosotros">
+        <img src="imagenes/logo-wa.png" alt="WhatsApp" style="width: 35px; height: 35px; vertical-align: middle;">
+    </a>
+
+    <header>
+        <div class="nav-container">
+            <div class="logo-area">
+                <img src="imagenes/LOGOTIPO.png" alt="Logo SHG" class="logo-img">
+                <span class="slogan-text"> INFRAESTRUCTURA, REDES Y CIBERSEGURIDAD </span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html" class="active">Inicio</a></li>
+                    <li><a href="nosotros.html">Quiénes Somos</a></li>
+                    <li><a href="servicios.html">Servicios</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                    <li><a href="proyectos.html">Proyectos</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero-principal">
+        <h1>Conectando tu futuro, impulsando tu red</h1>
+        <p>Especialistas en ingeniería e infraestructura de telecomunicaciones de alta disponibilidad para empresas líderes.</p>
+        <div class="cta-container">
+            <a href="contacto.html" class="btn-primary">Solicitar Cotización</a>
+            <a href="servicios.html" class="btn-secondary">Ver Servicios</a>
+        </div>
+    </section>
+
+    <div class="container">
+        <h2 class="section-title">¿Por qué elegir a SHG?</h2>
+        <div class="grid-features">
+            <div class="card-feature">
+                <h3>Alta Conectividad</h3>
+                <p>Implementamos soluciones de fibra óptica y redes inalámbricas empresariales con los más estrictos estándares de velocidad.</p>
+            </div>
+            <div class="card-feature">
+                <h3>Infraestructura Robusta</h3>
+                <p>Diseño avanzado de centros de datos y peinado de racks estructurados para asegurar un rendimiento sin latencias.</p>
+            </div>
+            <div class="card-feature">
+                <h3>Soporte Técnico Especializado</h3>
+                <p>Ofrecemos mantenimiento preventivo y correctivo de redes para mitigar riesgos e interrupciones operativas.</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-text">
+                <h3>SHG Infraestructura, Redes y Ciberseguridad</h3>
+                <p>© 2026 Todos los derechos reservados. | <a href="terminos.html">Términos y Condiciones</a> | <a href="admin.html">Panel Admin</a></p>
+            </div>
+            <div class="social-links">
+                <a href="https://linkedin.com" class="social-icon" target="_blank"><img src="imagenes/LinkedIn.png" alt="LinkedIn" class="social-link-img"></a>
+                <a href="https://facebook.com" class="social-icon" target="_blank"><img src="imagenes/Facebbook.png" alt="Facebook" class="social-link-img"></a>
+                <a href="https://instagram.com" class="social-icon" target="_blank"><img src="imagenes/Instagram.png" alt="Instagram" class="social-link-img"></a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

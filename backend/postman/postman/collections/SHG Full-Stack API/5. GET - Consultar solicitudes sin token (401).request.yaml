@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{baseUrl}}/api/solicitudes"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Estado HTTP 401 sin autenticación', () => pm.response.to.have.status(401));
+      pm.test('Estructura JSON de acceso no autorizado', () => {
+        const json = pm.response.json();
+        pm.expect(json).to.be.an('object');
+        pm.expect(json.success).to.eql(false);
+        pm.expect(json).to.have.property('message').that.is.a('string').and.not.empty;
+      });
+    language: text/javascript
+order: 5000
