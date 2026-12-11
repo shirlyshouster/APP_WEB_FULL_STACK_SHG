@@ -43,3 +43,9 @@ npm install
 
 ## 6
 //   Se deja un marcador por buena práctica En package json
+
+
+
+## Arquitectura y Aseguramiento de Calidad (QA)
+* **Arquitectura Cliente-Servidor:** Comunicación vía API RESTful sobre protocolo HTTP con autenticación mediante tokens JWT (`Bearer Token`) y persistencia relacional en **MySQL**.
+* **Suite de Pruebas Automatizadas:** Validación integral de 9 endpoints CRUD (`GET`, `POST`, `PUT`, `DELETE`) y manejo de errores (`400`, `401`) en **Postman** (`backend/postman/SHG_API.postman_collection.json`), junto con pruebas unitarias en **Jest** (`backend/tests/validaciones.test.js`).
