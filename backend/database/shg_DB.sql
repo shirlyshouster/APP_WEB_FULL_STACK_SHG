@@ -1,8 +1,5 @@
 -- SHG_DB   --  INFRAESTRUCTURA, REDES Y CIBERSEGURIDAD *** --
-
-
 -- Active: 1780286655624@@127.0.0.1@3306
-
 CREATE DATABASE IF NOT EXISTS shg_db
   CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE shg_db;
@@ -49,5 +46,6 @@ INSERT IGNORE INTO servicios (nombre, slug, descripcion, categoria, imagen) VALU
 ('Redes Inalámbricas Wi-Fi','redes-inalambricas-wifi','Estudios de cobertura e implementación de puntos de acceso empresariales.','Redes','imagenes/servicios/redes_inalambricas-img.jpg'),
 ('Seguridad Electrónica','seguridad-electronica','Integración de CCTV y sistemas de control de acceso.','Seguridad','imagenes/servicios/seguirdad_electronica-img.jpg'),
 ('Mantenimiento Técnico','mantenimiento-tecnico','Planes correctivos y preventivos, auditoría y certificación de redes.','Soporte','imagenes/servicios/manten_peinado cables-img.jpg');
+
 
 
