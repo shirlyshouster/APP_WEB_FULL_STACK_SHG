@@ -20,7 +20,10 @@ createApp({
     <div>
       <nav class="navbar navbar-dark px-4 py-3">
         <span class="navbar-brand fw-bold">SHG | Panel administrativo (Vue 3)</span>
-        <div>
+        <div class="d-flex align-items-center">
+          <a v-if="autenticado" href="shg-smartfield/Sistema%20Inteligente%20SHG.html" class="btn btn-info btn-sm text-white fw-semibold me-2">
+            Centro Operativo IA
+          </a>
           <a href="index.html" class="btn btn-outline-light btn-sm me-2">Ver sitio</a>
           <button v-if="autenticado" class="btn btn-outline-light btn-sm" type="button" @click="salir()">Cerrar sesión</button>
         </div>
