@@ -1,0 +1,29 @@
+$kind: http-request
+name: 11. DELETE - Solicitud inexistente (404).
+url: "{{baseUrl}}/api/solicitudes/99999"
+method: DELETE
+auth:
+  type: bearer
+  credentials:
+    token: "{{token}}"
+scripts:
+  - type: afterResponse
+    code: "pm.test('Estado HTTP 404 Not Found', () => {\r
+
+      \  pm.expect(pm.response.code).to.equal(404);\r
+
+      });\r
+
+      \r
+
+      pm.test('Estructura JSON de error 404', () => {\r
+
+      \  const json = pm.response.json();\r
+
+      \  pm.expect(json).to.be.an('object');\r
+
+      \  pm.expect(json.success).to.equal(false);\r
+
+      });\r\n"
+    language: text/javascript
+order: 11000

@@ -1,6 +1,10 @@
 $kind: http-request
 url: "{{baseUrl}}/api/solicitudes"
 method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{token}}"
 scripts:
   - type: afterResponse
     code: |-

@@ -1,0 +1,20 @@
+$kind: http-request
+url: "{{baseUrl}}/api/error-prueba"
+method: DELETE
+scripts:
+  - type: afterResponse
+    code: "pm.test('Estado HTTP 500', () => pm.response.to.have.status(500));\r
+
+      \r
+
+      pm.test('Estructura JSON de error 500', () => {\r
+
+      \    const json = pm.response.json();\r
+
+      \    pm.expect(json).to.be.an('object');\r
+
+      \    pm.expect(json.success).to.eql(false);\r
+
+      });\r\n"
+    language: text/javascript
+order: 10000

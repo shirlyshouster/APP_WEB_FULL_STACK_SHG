@@ -7,6 +7,10 @@ headers:
 body:
   type: text
   content: '{"servicio_id":{{servicioId}},"nombre_empresa":"Empresa de prueba QA","correo":"qa@example.com","telefono":"3001234567","detalle":"Requerimos cotización para instalación de 20 puntos de red.","estado":"en_revision"}'
+auth:
+  type: bearer
+  credentials:
+    token: "{{token}}"
 scripts:
   - type: afterResponse
     code: |-

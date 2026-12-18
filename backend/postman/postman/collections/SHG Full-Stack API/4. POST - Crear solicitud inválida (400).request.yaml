@@ -4,8 +4,10 @@ method: POST
 headers:
   Content-Type: application/json
 body:
-  type: text
+  type: json
   content: '{"servicio_id":1,"nombre_empresa":"A","correo":"correo-mal","detalle":"corto"}'
+auth:
+  type: noauth
 scripts:
   - type: afterResponse
     code: |-

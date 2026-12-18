@@ -3,7 +3,11 @@ url: "{{baseUrl}}/api/solicitudes/{{solicitudId}}"
 method: DELETE
 headers:
   Authorization: Bearer {{token}}
-  
+auth:
+  type: bearer
+  credentials:
+    token: "{{token}}"
+
 scripts:
   - type: afterResponse
     code: |-

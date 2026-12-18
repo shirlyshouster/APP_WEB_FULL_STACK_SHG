@@ -49,3 +49,19 @@ npm install
 ## Arquitectura y Aseguramiento de Calidad (QA)
 * **Arquitectura Cliente-Servidor:** Comunicación vía API RESTful sobre protocolo HTTP con autenticación mediante tokens JWT (`Bearer Token`) y persistencia relacional en **MySQL**.
 * **Suite de Pruebas Automatizadas:** Validación integral de 9 endpoints CRUD (`GET`, `POST`, `PUT`, `DELETE`) y manejo de errores (`400`, `401`) en **Postman** (`backend/postman/SHG_API.postman_collection.json`), junto con pruebas unitarias en **Jest** (`backend/tests/validaciones.test.js`).
+
+
+
+## Aseguramiento de Calidad (QA) y Trazabilidad (Jira + GitHub)
+* **Pruebas de API REST en Postman (`backend/postman/SHG_API.postman_collection.json`):** Colección automatizada de **9 endpoints CRUD** (`GET`, `POST`, `PUT`, `DELETE`) con **18 aserciones (`pm.test`)** que validan estructura JSON, seguridad JWT (`401 Unauthorized`), manejo de errores (`400 Bad Request`) y respuestas exitosas (`200 OK` / `201 Created`).
+* **Pruebas Unitarias en Jest (`backend/tests/validaciones.test.js`):** Suite automatizada ejecutada con `npm test` que valida reglas de negocio (correos electrónicos, estados permitidos, longitud mínima de detalle y formato telefónico).
+* **Trazabilidad Ágil con Jira Software:** Integración directa entre **GitHub** y **Jira** mediante *Smart Commits* (`SHG-1` a `SHG-4`) para auditar commits, control de calidad y distribución de tareas del equipo.
+
+
+
+
+## Ecosistema Tecnológico y Control Operativo Inteligente
+* **Frontend Base y Reactivo:** HTML5, CSS3, Bootstrap 5, JavaScript ES6 y **Vue.js 3** (arquitectura modular por componentes y servicios sin recarga de página).
+* **Backend y Seguridad:** **Node.js + Express.js** estructurado por rutas, controladores y middlewares de seguridad, autenticación sin estado con **JWT (`Bearer Token`)** y cifrado de contraseñas con **bcryptjs**.
+* **Persistencia Relacional:** **MySQL (`mysql2`)** mediante consultas SQL parametrizadas.
+* **Control Operativo Inteligente (`Sistema Inteligente SHG`):** Módulo integrado en la plataforma web para la visualización, monitoreo y control operativo de infraestructura, inventario y recursos técnicos en tiempo real.
