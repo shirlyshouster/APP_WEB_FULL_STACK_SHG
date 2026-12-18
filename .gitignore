@@ -4,3 +4,5 @@ backend/coverage/
 .DS_Store
 **/.env
 **/.postman/
+venv/
+__pycache__/

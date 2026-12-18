@@ -25,6 +25,12 @@ app.get('/api/health', (req, res) => res.json({ success: true, message: 'API SHG
 app.use('/api/auth', authRoutes);
 app.use('/api/servicios', serviciosRoutes);
 app.use('/api/solicitudes', solicitudesRoutes);
+
+app.get('/api/error-prueba', (req, res, next) => {
+  next(new Error('Error 500 simulado para pruebas QA'));
+});
+
+
 app.use(noEncontrado);
 app.use(manejarError);
 
