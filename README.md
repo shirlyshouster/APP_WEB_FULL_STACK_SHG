@@ -65,3 +65,8 @@ npm install
 * **Backend y Seguridad:** **Node.js + Express.js** estructurado por rutas, controladores y middlewares de seguridad, autenticación sin estado con **JWT (`Bearer Token`)** y cifrado de contraseñas con **bcryptjs**.
 * **Persistencia Relacional:** **MySQL (`mysql2`)** mediante consultas SQL parametrizadas.
 * **Control Operativo Inteligente (`Sistema Inteligente SHG`):** Módulo integrado en la plataforma web para la visualización, monitoreo y control operativo de infraestructura, inventario y recursos técnicos en tiempo real.
+
+
+## validar un commit como ejemplo
+
+* ** SHG5- VALIDACION COMMIT
