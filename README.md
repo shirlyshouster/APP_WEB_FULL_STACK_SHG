@@ -69,4 +69,8 @@ npm install
 
 ## validar un commit como ejemplo
 
-* ** SHG5- VALIDACION COMMIT
+* ** SHG    - VALIDACION COMMIT
+
+## frontend en proyectos
+
+* ** MODIFICAR SERV DE UN CLIENTE
