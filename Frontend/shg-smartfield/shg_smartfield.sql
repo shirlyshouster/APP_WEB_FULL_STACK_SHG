@@ -1,3 +1,7 @@
+//**  */PROYECTO WEB - FULL-STACK - SHG - Infraestructura, Redes y Ciberseguridad */
+//** SHIRLY SHOUSTER 2026  */
+
+
 CREATE DATABASE IF NOT EXISTS shg_mer_completo;
 USE shg_mer_completo;
 
