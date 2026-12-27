@@ -1,3 +1,7 @@
+
+""" Proyecto: APP_WEB_FULL_STACK_SHG Módulo SmartField 
+ Shirly Shouster Contreras"""
+
 from fastapi import FastAPI, Depends, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import create_engine, Column, Integer, String

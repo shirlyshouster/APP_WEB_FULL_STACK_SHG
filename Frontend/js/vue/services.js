@@ -1,3 +1,7 @@
+//**  */PROYECTO WEB - FULL-STACK - SHG - Infraestructura, Redes y Ciberseguridad */
+//** SHIRLY SHOUSTER 2026  */
+
+
 // js/vue/services.js — CAPA DE SERVICIOS: toda la comunicación con la API REST.
 // Usa apiRequest() de js/api.js (script clásico cargado antes).
 const TOKEN_KEY = 'shg_admin_token';
