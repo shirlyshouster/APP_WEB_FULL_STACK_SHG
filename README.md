@@ -104,6 +104,4 @@ Valida las **4 pruebas unitarias** de reglas de negocio (`validaciones.test.js`)
 
 - **Repositorio GitHub:** [https://github.com/shirlyshouster/APP_WEB_FULL_STACK_SHG](https://github.com/shirlyshouster/APP_WEB_FULL_STACK_SHG)
 - **Tablero Jira (Smart Commits `SHG-1` a `SHG-5`):** [https://shirleyshouster16.atlassian.net/jira/software/projects/SHG/boards/1](https://shirleyshouster16.atlassian.net/jira/software/projects/SHG/boards/1)
-- **Video de sustentación (YouTube):** Agregar enlace del video.
-
-- validación de pruebas como ejem
+- **Video de sustentación (YouTube):** [https://youtu.be/j0VKRUKtlJk]
